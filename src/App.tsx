@@ -25,6 +25,17 @@ const App = () => {
 
     const countProducts = products.reduce((acc, item) => acc + item.count, 0);
 
+    const deleteProduct = (name: string) => {
+        setProducts(prevState => prevState.map(item => {
+            if (item.name === name) {
+                const newCount = item.count > 0 ? item.count - 1 : 0;
+                return {...item, count: newCount};
+            } else {
+                return item;
+            }
+        }));
+    };
+
   return (
     <>
         <div className="container">
@@ -47,7 +58,11 @@ const App = () => {
                 {countProducts === 0 ?
                 <p>Please, add products!</p>:
                     addedProducts.map((product) => (
-                        <div key={product.name}>{product.name}<strong>X{product.count}</strong></div>
+                        <div key={product.name}>{product.name}
+                            <strong>X{product.count}</strong>
+                            <strong>({product.count * product.price})</strong>
+                            <Button text='X' onClick={() => deleteProduct(product.name)} />
+                        </div>
                     ))
                 }
             </div>
