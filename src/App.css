@@ -40,3 +40,28 @@
 .read-the-docs {
   color: #888;
 }
+
+.block-product {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+    border: 2px solid #444;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.label {
+    position: absolute;
+    top: -12px;
+    left: 15px;
+    background: #ffffff;
+    padding: 0 8px;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
