@@ -36,6 +36,8 @@ const App = () => {
         }));
     };
 
+    const totalPrice = products.reduce((acc, item) => acc + (item.price * item.count), 0);
+
   return (
     <>
         <div className="container">
@@ -65,6 +67,7 @@ const App = () => {
                         </div>
                     ))
                 }
+                <div>Total Price: <strong>{totalPrice}</strong></div>
             </div>
         </div>
     </>
