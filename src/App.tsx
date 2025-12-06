@@ -11,6 +11,20 @@ const App = () => {
         { name: 'Fries', price: 80, count: 0 },
     ]);
 
+    const addProducts = (name: string) => {
+        setProducts(prevState => prevState.map(item => {
+            if (item.name === name) {
+                return {...item, count: item.count + 1};
+            } else {
+                return item;
+            }
+        }));
+    }
+
+    const addedProducts = products.filter(product => product.count > 0);
+
+    const countProducts = products.reduce((acc, item) => acc + item.count, 0);
+
   return (
     <>
         <div className="container">
@@ -20,12 +34,22 @@ const App = () => {
                     <Button
                         key={product.name}
                         className='btn-product'
+                        onClick={() => addProducts(product.name)}
                     >
                         <div className="icon">⭐</div>
                         <div>{product.name}</div>
                         <div>Price: {product.price}</div>
                     </Button>
                 ))}
+            </div>
+            <div className="block-product">
+                <span className="label">Result</span>
+                {countProducts === 0 ?
+                <p>Please, add products!</p>:
+                    addedProducts.map((product) => (
+                        <div key={product.name}>{product.name}<strong>X{product.count}</strong></div>
+                    ))
+                }
             </div>
         </div>
     </>
